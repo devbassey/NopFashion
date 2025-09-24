@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Progress</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .checklist-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .progress-bar-container {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 1rem;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background-color: #2563eb;
+            transition: width 0.4s ease-in-out;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            cursor: default; /* Change cursor to default for client view */
+            transition: all 0.2s ease-in-out;
+        }
+        .checklist-item.completed label {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+        .checklist-item input[type="checkbox"] {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 1.5rem;
+            height: 1.5rem;
+            border: 2px solid #6b7280;
+            border-radius: 0.5rem;
+            margin-right: 1rem;
+            position: relative;
+            pointer-events: none; /* Disable interaction */
+            transition: all 0.2s ease-in-out;
+        }
+        .checklist-item input[type="checkbox"]:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        .checklist-item input[type="checkbox"]:checked::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: white;
+            font-size: 0.8rem;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: default; /* Change cursor to default for client view */
+            padding: 1rem 0;
+        }
+        .section-content {
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out;
+            max-height: 1000px; /* A large value to allow transition */
+        }
+        .section-content.collapsed {
+            max-height: 0;
+        }
+        .chevron {
+            transition: transform 0.3s ease-in-out;
+        }
+        .chevron.rotated {
+            transform: rotate(180deg);
+        }
+        .disabled-checkbox {
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="absolute top-4 right-4 text-xs text-gray-400" id="user-id"></div>
+
+    <div class="checklist-container">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">Project Progress</h1>
+            <p class="text-gray-500 mt-2">Track the progress of your e-commerce website development with CodeDeck.</p>
+        </div>
+
+        <div id="main-content">
+            <div class="mb-8">
+                <div class="flex justify-between items-center text-sm font-semibold text-gray-600">
+                    <span>Project Progress</span>
+                    <span id="progress-text">0% Complete</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <!-- Phase 1: Discovery & Planning -->
+            <div class="mb-6">
+                <div class="section-header border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-700">Phase 1: Discovery & Planning</h2>
+                    <i class="fas fa-chevron-down text-gray-400 chevron"></i>
+                </div>
+                <div class="section-content">
+                    <div class="flex flex-col">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task1" name="task1">
+                            <label for="task1" class="text-gray-700 font-medium">Conduct kick-off and discovery session.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task2" name="task2">
+                            <label for="task2" class="text-gray-700 font-medium">Finalize project requirements.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task3" name="task3">
+                            <label for="task3" class="text-gray-700 font-medium">Create website sitemap and user flow.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task4" name="task4">
+                            <label for="task4" class="text-gray-700 font-medium">Develop and present wireframes.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task5" name="task5">
+                            <label for="task5" class="text-gray-700 font-medium">Client to provide brand assets.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Design & Development -->
+            <div class="mb-6">
+                <div class="section-header border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-700">Phase 2: Design & Development</h2>
+                    <i class="fas fa-chevron-down text-gray-400 chevron"></i>
+                </div>
+                <div class="section-content">
+                    <div class="flex flex-col">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task6" name="task6">
+                            <label for="task6" class="text-gray-700 font-medium">Design UI mockups.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task7" name="task7">
+                            <label for="task7" class="text-gray-700 font-medium">Develop frontend and backend.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task8" name="task8">
+                            <label for="task8" class="text-gray-700 font-medium">Integrate payment gateway and live-chat.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task9" name="task9">
+                            <label for="task9" class="text-gray-700 font-medium">Client to provide product content.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task10" name="task10">
+                            <label for="task10" class="text-gray-700 font-medium">Client to approve design mockups.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Testing & Launch -->
+            <div class="mb-6">
+                <div class="section-header border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-700">Phase 3: Testing & Launch</h2>
+                    <i class="fas fa-chevron-down text-gray-400 chevron"></i>
+                </div>
+                <div class="section-content">
+                    <div class="flex flex-col">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task11" name="task11">
+                            <label for="task11" class="text-gray-700 font-medium">Perform Quality Assurance (QA).</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task12" name="task12">
+                            <label for="task12" class="text-gray-700 font-medium">Set up staging environment for UAT.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task13" name="task13">
+                            <label for="task13" class="text-gray-700 font-medium">Client to perform User Acceptance Testing (UAT).</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task14" name="task14">
+                            <label for="task14" class="text-gray-700 font-medium">Deploy website to live environment.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: Post-Launch Support -->
+            <div class="mb-6">
+                <div class="section-header border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-700">Phase 4: Post-Launch Support</h2>
+                    <i class="fas fa-chevron-down text-gray-400 chevron"></i>
+                </div>
+                <div class="section-content">
+                    <div class="flex flex-col">
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task15" name="task15">
+                            <label for="task15" class="text-gray-700 font-medium">Provide 4 months of complimentary support.</label>
+                        </div>
+                        <div class="checklist-item">
+                            <input type="checkbox" id="task16" name="task16">
+                            <label for="task16" class="text-gray-700 font-medium">Provide CMS training and documentation.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, onSnapshot, setDoc, getDoc, collection, getDocs, addDoc, serverTimestamp, setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Initialization and Authentication
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        let app, db, auth, user, userId;
+
+        setLogLevel('debug');
+
+        const initializeFirebase = async () => {
+            if (Object.keys(firebaseConfig).length === 0) {
+                console.error("Firebase config is missing.");
+                return;
+            }
+            try {
+                app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+                
+                onAuthStateChanged(auth, async (authUser) => {
+                    user = authUser;
+                    if (user) {
+                        userId = user.uid;
+                        document.getElementById('user-id').textContent = `User ID: ${userId}`;
+                        console.log("Authentication successful, user ID:", userId);
+                    } else {
+                        console.log("User not authenticated.");
+                        if (initialAuthToken) {
+                            try {
+                                await signInWithCustomToken(auth, initialAuthToken);
+                            } catch (error) {
+                                console.error("Error signing in with custom token:", error);
+                                await signInAnonymously(auth);
+                            }
+                        } else {
+                            await signInAnonymously(auth);
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error("Error initializing Firebase:", error);
+            }
+        };
+
+        const checklistDocumentId = (projectId) => {
+            return `/artifacts/${appId}/public/data/checklists/${projectId}`;
+        };
+
+        const startRealtimeListening = (projectId) => {
+            const docRef = doc(db, checklistDocumentId(projectId));
+            onSnapshot(docRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data && data.tasks) {
+                        renderChecklist(data.tasks);
+                    }
+                } else {
+                    console.log("No such document found!");
+                    // Display a user-friendly message on the page instead of an alert
+                    document.getElementById('main-content').innerHTML = `
+                        <div class="text-center">
+                            <h2 class="text-xl font-semibold text-gray-700 mb-4">Project Not Found</h2>
+                            <p class="text-gray-500">The project ID in the URL is not valid or no data has been saved yet.</p>
+                        </div>
+                    `;
+                }
+            });
+        };
+
+        const renderChecklist = (tasks) => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            let completedTasks = 0;
+            const totalTasks = checkboxes.length;
+
+            checkboxes.forEach(checkbox => {
+                const taskId = checkbox.id;
+                if (tasks[taskId] !== undefined) {
+                    checkbox.checked = tasks[taskId];
+                    if (checkbox.checked) {
+                        completedTasks++;
+                    }
+                }
+                const parent = checkbox.closest('.checklist-item');
+                if (checkbox.checked) {
+                    parent.classList.add('completed');
+                } else {
+                    parent.classList.remove('completed');
+                }
+            });
+
+            const progressPercentage = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+            document.getElementById('progress-text').textContent = `${Math.round(progressPercentage)}% Complete`;
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeFirebase();
+            
+            // Check for project ID in URL and load data
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('project');
+
+            if (projectId) {
+                document.getElementById('main-content').classList.remove('hidden');
+                startRealtimeListening(projectId);
+            } else {
+                // Show "No Project ID Found" message if not in URL
+                document.getElementById('main-content').innerHTML = `
+                    <div class="text-center">
+                        <h2 class="text-xl font-semibold text-gray-700 mb-4">No Project ID Found</h2>
+                        <p class="text-gray-500">Please visit the developer checklist and generate a shareable link to view progress.</p>
+                    </div>
+                `;
+            }
+
+            // Section collapsing logic
+            const sections = document.querySelectorAll('.section-header');
+            sections.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const chevron = header.querySelector('.chevron');
+                    if (content.classList.contains('collapsed')) {
+                        content.classList.remove('collapsed');
+                        chevron.classList.remove('rotated');
+                    } else {
+                        content.classList.add('collapsed');
+                        chevron.classList.add('rotated');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
